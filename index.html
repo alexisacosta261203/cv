@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alvaro Alexis Acosta Villalpando — CV</title>
+<style>
+  :root{
+    --bg:#e9e6dc;
+    --paper:#faf9f5;
+    --panel:#efece3;
+    --ink:#211f1a;
+    --ink-soft:#5c5847;
+    --rule:#d2cdb9;
+    --accent:#7c6a41;
+    --accent-soft:#efe6cf;
+    --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
+    --header-h:68px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    font-family:var(--sans);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  section{scroll-margin-top:calc(var(--header-h) + 18px);}
+
+  .wrap{
+    max-width:1000px;
+    margin:0 auto;
+    padding:0 40px;
+  }
+
+  /* ===================== HEADER ===================== */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    height:var(--header-h);
+    display:flex;
+    align-items:center;
+    background:rgba(250,249,245,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .25s ease, box-shadow .25s ease;
+  }
+  .site-header.scrolled{
+    border-color:var(--rule);
+    box-shadow:0 2px 18px rgba(0,0,0,0.06);
+  }
+  .header-inner{
+    width:100%;
+    max-width:1000px;
+    margin:0 auto;
+    padding:0 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    font-family:var(--serif);
+    font-size:19px;
+    letter-spacing:.2px;
+    white-space:nowrap;
+  }
+  .nav{
+    display:flex;
+    gap:28px;
+  }
+  .nav a{
+    font-size:13px;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    position:relative;
+    padding:6px 0;
+    transition:color .2s ease;
+  }
+  .nav a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0%;
+    height:1px;
+    background:var(--accent);
+    transition:width .25s ease;
+  }
+  .nav a:hover{color:var(--ink);}
+  .nav a.active{color:var(--ink); font-weight:600;}
+  .nav a.active::after{width:100%;}
+
+  .nav-toggle{
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    gap:5px;
+    width:34px; height:34px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:0;
+  }
+  .nav-toggle span{
+    display:block;
+    height:1.5px;
+    background:var(--ink);
+    border-radius:1px;
+    transition:transform .25s ease, opacity .25s ease;
+  }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+  /* ===================== HERO ===================== */
+  .hero{
+    padding:96px 0 64px;
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:48px;
+    align-items:center;
+  }
+  .photo-wrap{
+    width:150px;
+    height:150px;
+    border-radius:6px;
+    overflow:hidden;
+    background:var(--panel);
+    border:1px solid var(--rule);
+    flex-shrink:0;
+  }
+  .photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  .hero-text .eyebrow{
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:14px;
+    font-weight:600;
+  }
+  .hero-text h1{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(34px,5vw,52px);
+    line-height:1.08;
+    margin:0 0 12px 0;
+  }
+  .hero-text .role{
+    font-style:italic;
+    color:var(--ink-soft);
+    font-size:15px;
+    margin:0 0 20px 0;
+  }
+  .hero-text p.summary{
+    font-size:15.5px;
+    line-height:1.7;
+    max-width:60ch;
+    color:var(--ink);
+    margin:0;
+  }
+  .hero-links{
+    display:flex;
+    gap:14px;
+    margin-top:26px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    letter-spacing:.3px;
+    padding:10px 18px;
+    border-radius:3px;
+    border:1px solid var(--ink);
+    transition:background .2s ease, color .2s ease;
+  }
+  .btn.primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn.primary:hover{background:var(--accent); border-color:var(--accent);}
+  .btn.ghost:hover{background:var(--ink); color:var(--paper);}
+
+  /* ===================== SECTION HEADINGS ===================== */
+  .section{
+    padding:64px 0;
+    border-top:1px solid var(--rule);
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:36px;
+    gap:20px;
+  }
+  .section-head h2{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:28px;
+    margin:0;
+  }
+  .section-head .count{
+    font-size:12px;
+    letter-spacing:1px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+
+  /* reveal on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ===================== PROYECTOS ===================== */
+  .projects{
+    display:grid;
+    gap:22px;
+  }
+  .project-card{
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:28px 30px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .project-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 30px rgba(30,28,20,0.08);
+    border-color:var(--accent);
+  }
+  .project-card h3{
+    font-family:var(--serif);
+    font-size:19px;
+    margin:0 0 4px 0;
+    font-weight:600;
+  }
+  .project-card .meta{
+    font-size:12.5px;
+    font-style:italic;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+  }
+  .project-card ul{
+    margin:0;
+    padding-left:18px;
+  }
+  .project-card li{
+    font-size:14.5px;
+    line-height:1.6;
+    margin-bottom:6px;
+    color:var(--ink);
+  }
+  .project-card li:last-child{margin-bottom:0;}
+
+  /* ===================== EXPERIENCIA ===================== */
+  .timeline{
+    position:relative;
+    padding-left:26px;
+    border-left:2px solid var(--rule);
+  }
+  .timeline-item{
+    position:relative;
+    padding-bottom:6px;
+  }
+  .timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-32px;
+    top:4px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--accent);
+    border:2px solid var(--paper);
+  }
+  .timeline-item h3{
+    font-family:var(--serif);
+    font-size:18px;
+    margin:0 0 3px 0;
+  }
+  .timeline-item .meta{
+    font-size:12.5px;
+    font-style:italic;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+  .timeline-item ul{margin:0; padding-left:18px;}
+  .timeline-item li{font-size:14.5px; line-height:1.6; margin-bottom:5px;}
+
+  /* ===================== HABILIDADES ===================== */
+  .skills-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .pill{
+    font-size:13px;
+    padding:8px 16px;
+    border:1px solid var(--rule);
+    border-radius:999px;
+    background:var(--paper);
+    transition:background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .pill:hover{
+    background:var(--accent-soft);
+    border-color:var(--accent);
+    transform:translateY(-1px);
+  }
+  .extra-wrap{margin-top:22px;}
+  .extra-toggle{
+    font-size:12.5px;
+    letter-spacing:.3px;
+    color:var(--accent);
+    cursor:pointer;
+    border:none;
+    background:none;
+    padding:0;
+    font-family:var(--sans);
+    text-decoration:underline;
+  }
+  .skills-pills.extra{
+    margin-top:14px;
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height .35s ease, opacity .35s ease, margin-top .35s ease;
+  }
+  .skills-pills.extra.open{
+    max-height:200px;
+    opacity:1;
+  }
+  .pill.muted{
+    color:var(--ink-soft);
+    border-style:dashed;
+  }
+
+  /* ===================== EDUCACION / CERT / IDIOMAS ===================== */
+  .grid-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .info-card{
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:22px 24px;
+  }
+  .info-card .label{
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  .info-card h3{
+    font-family:var(--serif);
+    font-size:16px;
+    margin:0 0 4px 0;
+    font-weight:600;
+  }
+  .info-card p{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin:0;
+    line-height:1.5;
+  }
+
+  /* ===================== CONTACTO ===================== */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:18px;
+  }
+  .contact-card{
+    background:var(--panel);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:20px 22px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .contact-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 24px rgba(30,28,20,0.07);
+  }
+  .contact-card .label{
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .contact-card .value{
+    font-size:14.5px;
+    font-weight:600;
+    word-break:break-word;
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer{
+    border-top:1px solid var(--rule);
+    padding:30px 0 50px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width:820px){
+    .wrap{padding:0 24px;}
+    .header-inner{padding:0 20px;}
+    .nav{
+      position:fixed;
+      top:var(--header-h);
+      left:0; right:0;
+      background:var(--paper);
+      border-bottom:1px solid var(--rule);
+      flex-direction:column;
+      gap:0;
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .3s ease;
+    }
+    .nav.open{max-height:340px;}
+    .nav a{
+      padding:16px 24px;
+      border-bottom:1px solid var(--rule);
+      width:100%;
+    }
+    .nav a::after{display:none;}
+    .nav-toggle{display:flex;}
+
+    .hero{padding:56px 0 40px;}
+    .hero-inner{grid-template-columns:1fr; text-align:left;}
+    .photo-wrap{width:110px; height:110px;}
+
+    .grid-3{grid-template-columns:1fr;}
+  }
+
+  @media (max-width:480px){
+    .section{padding:48px 0;}
+    .section-head{flex-direction:column; align-items:flex-start; gap:4px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#top" class="brand">Alvaro Acosta</a>
+    <nav class="nav" id="nav">
+      <a href="#sobre-mi" data-nav>Sobre mí</a>
+      <a href="#proyectos" data-nav>Proyectos</a>
+      <a href="#experiencia" data-nav>Experiencia</a>
+      <a href="#habilidades" data-nav>Habilidades</a>
+      <a href="#educacion" data-nav>Educación</a>
+      <a href="#contacto" data-nav>Contacto</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="photo-wrap">
+        <img src="foto.jpg" alt="Foto de perfil" onerror="this.parentElement.style.display='none'">
+      </div>
+      <div class="hero-text">
+        <div class="eyebrow">Ingeniería en Sistemas Computacionales</div>
+        <h1>Alvaro Alexis<br>Acosta Villalpando</h1>
+        <p class="role">Procesamiento de Datos y Sistemas Distribuidos</p>
+        <p class="summary">Estudiante de 6.° semestre de Ingeniería en Sistemas Computacionales en la Universidad Autónoma de Aguascalientes (UAA), certificado como Mendix Rapid Developer. Interesado en procesamiento distribuido de datos, bases de datos relacionales y desarrollo de software, con experiencia práctica en proyectos académicos con clientes reales.</p>
+        <div class="hero-links">
+          <a href="#proyectos" class="btn primary">Ver proyectos</a>
+          <a href="#contacto" class="btn ghost">Contacto</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE MI ===== -->
+  <section class="section" id="sobre-mi">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Sobre mí</h2>
+      </div>
+      <p class="reveal" style="font-size:15.5px; line-height:1.75; max-width:70ch;">
+        Proactivo, con capacidad de trabajo en equipo y de llevar proyectos personales de principio a fin.
+        Me interesa especialmente el diseño de sistemas de datos: desde el modelado relacional hasta
+        arquitecturas de procesamiento distribuido, y disfruto traducir necesidades reales de clientes
+        en soluciones técnicas concretas.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== PROYECTOS ===== -->
+  <section class="section" id="proyectos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Proyectos destacados</h2>
+        <span class="count">3 proyectos académicos</span>
+      </div>
+
+      <div class="projects">
+        <article class="project-card reveal">
+          <h3>Laboratorio de Procesamiento Distribuido — Kafka &amp; Apache Spark</h3>
+          <div class="meta">Materia de Procesamiento Distribuido, UAA</div>
+          <ul>
+            <li>Diseñé un pipeline de streaming en tiempo real sobre un cluster de múltiples nodos, usando Apache Kafka con topics particionados como sistema de mensajería.</li>
+            <li>Configuré Apache Spark para el consumo y procesamiento distribuido de los streams generados por Kafka entre los distintos nodos del cluster.</li>
+            <li>Documenté la arquitectura, la configuración del cluster y los resultados obtenidos en un reporte técnico formal.</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <h3>Lumina System</h3>
+          <div class="meta">Plataforma de venta de cursos de fotografía — Angular / Node.js / MySQL</div>
+          <ul>
+            <li>Diseñé el modelo de base de datos relacional en MySQL, alojado en Railway, incluyendo configuración de variables de entorno y cadenas de conexión.</li>
+            <li>Administré la base de datos con MySQL Workbench, resolviendo incompatibilidades de conexión.</li>
+            <li>Participé en el desarrollo full-stack del sistema (frontend en Angular, backend en Node.js).</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <h3>NORIA Creative Film Studio</h3>
+          <div class="meta">Proyecto de cliente real — Análisis y levantamiento de requerimientos</div>
+          <ul>
+            <li>Trabajé directamente con un cliente real para analizar sus necesidades y definir el alcance del sitio web corporativo del estudio.</li>
+            <li>Traduje las necesidades del cliente en especificaciones claras y estructuradas, aplicando metodologías formales de ingeniería de requerimientos.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCIA ===== -->
+  <section class="section" id="experiencia">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Experiencia</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <h3>Sensata Technologies</h3>
+          <div class="meta">Almacenista — 6 meses, 2022</div>
+          <ul>
+            <li>Apoyo en el control y manejo de inventario dentro del almacén.</li>
+            <li>Organización y surtido de materiales para las líneas de producción.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HABILIDADES ===== -->
+  <section class="section" id="habilidades">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Habilidades</h2>
+      </div>
+      <div class="skills-pills reveal">
+        <span class="pill">Apache Kafka / Apache Spark</span>
+        <span class="pill">MySQL y modelado relacional</span>
+        <span class="pill">SQL (DDL/DML), álgebra relacional, ACID</span>
+        <span class="pill">Angular y Node.js</span>
+        <span class="pill">Git / GitHub</span>
+        <span class="pill">Docker</span>
+        <span class="pill">Mendix Studio Pro</span>
+        <span class="pill">Levantamiento de requerimientos</span>
+      </div>
+
+      <div class="extra-wrap reveal">
+        <button class="extra-toggle" id="toggleExtra">+ ver otras habilidades</button>
+        <div class="skills-pills extra" id="extraSkills">
+          <span class="pill muted">Manejo de máquinas y herramientas de carpintería</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCACION / CERT / IDIOMAS ===== -->
+  <section class="section" id="educacion">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Educación &amp; certificaciones</h2>
+      </div>
+      <div class="grid-3">
+        <div class="info-card reveal">
+          <div class="label">Educación</div>
+          <h3>Ingeniería en Sistemas Computacionales</h3>
+          <p>UAA — 6.° semestre (cursando)</p>
+        </div>
+        <div class="info-card reveal">
+          <div class="label">Certificación</div>
+          <h3>Mendix Rapid Developer</h3>
+          <p>Certificación obtenida</p>
+        </div>
+        <div class="info-card reveal">
+          <div class="label">Idiomas</div>
+          <h3>Español — nativo</h3>
+          <p>Inglés — nivel medio</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section class="section" id="contacto">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Contacto</h2>
+      </div>
+      <div class="contact-grid reveal">
+        <div class="contact-card">
+          <div class="label">Teléfono</div>
+          <div class="value">449 363 2838</div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Correo</div>
+          <div class="value">alvaro.acostv@gmail.com</div>
+        </div>
+        <div class="contact-card">
+          <div class="label">GitHub</div>
+          <div class="value"><a href="https://github.com/alexisacosta261203" target="_blank" rel="noopener">github.com/alexisacosta261203</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Ubicación</div>
+          <div class="value">Aguascalientes, Ags.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Alvaro Alexis Acosta Villalpando — Aguascalientes, México
+</footer>
+
+<script>
+  // ---- header shadow on scroll ----
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  });
+
+  // ---- mobile nav toggle ----
+  const navToggle = document.getElementById('navToggle');
+  const nav = document.getElementById('nav');
+  navToggle.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // ---- active nav link on scroll ----
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = document.querySelectorAll('.nav a[data-nav]');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = entry.target.getAttribute('id');
+      const link = document.querySelector(`.nav a[href="#${id}"]`);
+      if (!link) return;
+      if (entry.isIntersecting){
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+  sections.forEach(s => navObserver.observe(s));
+
+  // ---- reveal on scroll ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ---- extra skills toggle ----
+  const toggleExtra = document.getElementById('toggleExtra');
+  const extraSkills = document.getElementById('extraSkills');
+  toggleExtra.addEventListener('click', () => {
+    const isOpen = extraSkills.classList.toggle('open');
+    toggleExtra.textContent = isOpen ? '– ocultar' : '+ ver otras habilidades';
+  });
+</script>
+
+</body>
+</html>
